@@ -76,6 +76,13 @@ h2{font-weight:500;font-size:clamp(26px,3.2vw,40px);line-height:1.1;margin:10px 
 .evt text{font:11px var(--mono);fill:var(--muted)}
 .evt dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:14px 0 0;font:14px var(--mono);font-variant-numeric:tabular-nums}.evt dt{color:var(--muted)}.evt dd{margin:0;text-align:right}
 input[type=range]{width:100%;accent-color:var(--accent)}
+.lens{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 22px}.lens .lab{margin-right:10px}
+.lens button{font:12px var(--mono);letter-spacing:.06em;background:transparent;color:var(--ink);border:1px solid var(--line);padding:7px 12px;cursor:pointer;transition:border-color .24s var(--ease)}
+.lens button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+.cvl{margin:14px 0 30px;font-size:13px}
+.tz{max-width:720px;margin:6px 0 28px}.tz .row{display:grid;grid-template-columns:150px 1fr 70px;gap:12px;align-items:center;font:12px var(--mono);color:var(--muted);margin-top:8px}
+.tz .bar{position:relative;height:10px;background:var(--surface);border:1px solid var(--line)}.tz .bar i{position:absolute;top:-1px;bottom:-1px;background:var(--accent);opacity:.85}
+.card[data-dim]{opacity:.38}.card{order:var(--o,0)}
 footer{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:60px 56px 90px;color:var(--muted);font-size:14px}
 @media (max-width:760px){main,footer{padding-left:22px;padding-right:22px}.kpi,.cards,.evt{grid-template-columns:1fr}.sec-no{display:none}
  .ctl{top:auto;bottom:0;right:0;left:0;padding:8px 10px 30px;background:var(--bg);border-top:1px solid var(--line);align-items:stretch}.ctl div{justify-content:flex-end}
@@ -104,7 +111,13 @@ footer{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:60px 5
 <section class="rv" data-s="0">
  <div class="lab">Data science · Risk &amp; actuarial analytics</div>
  <h1><span class="ml"><span>Stochastic modelling,</span></span><span class="ml"><span>pricing and</span></span><span class="ml"><span>decision systems.</span></span></h1>
- <p class="lead">Mehmet Ali Kaya — Data Scientist · M.Sc. Statistics · Ph.D. Candidate (MIS). Reproducible code, held-out evaluation, fixed seeds, stated limitations.</p>
+ <div class="lens" role="group" aria-label="View as"><span class="lab">View as</span>
+  <button data-lens="all" aria-pressed="true">All</button><button data-lens="pricing" aria-pressed="false">Pricing &amp; actuarial</button><button data-lens="bi" aria-pressed="false">BI &amp; data</button></div>
+ <p class="lead" data-show="all">Mehmet Ali Kaya — Data Scientist · M.Sc. Statistics · Ph.D. Candidate (MIS). Reproducible code, held-out evaluation, fixed seeds, stated limitations.</p>
+ <p class="lead" data-show="pricing" hidden>Pricing and actuarial analytics: Poisson GLM vs. gradient boosting on freMTPL2, EVT/GPD large losses and excess-of-loss priority, Solvency II SCR and IFRS 17 measurement.</p>
+ <p class="lead" data-show="bi" hidden>BI and data management: 3+ years in insurance reporting — KPI tracking, SQL/Python ETL and report automation, Power BI dashboards for medical inflation, provision duration and claim cost, data-quality controls. That work sits on confidential company data; the public repos below are research projects.</p>
+ <p class="mono cvl"><a id="cvLink" href="cv/Mehmet_Ali_Kaya_CV_2026_EN_ATS.pdf">DOWNLOAD CV (PDF) →</a></p>
+ <div class="tz" aria-label="Working-hours overlap"><div class="lab">Working-hours overlap with Tashkent (09:00–18:00 local, today)</div><div id="tzRows"></div></div>
  <svg class="rule" viewBox="0 0 1200 2" preserveAspectRatio="none"><line x1="0" y1="1" x2="1200" y2="1"/></svg>
 </section>
 <section class="rv" data-s="1">
@@ -117,12 +130,12 @@ footer{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:60px 5
 </section>
 <section class="rv" data-s="2">
  <div class="lab">02 · Selected projects</div><h2><span class="ml"><span>Open-source risk work.</span></span></h2>
- <div class="cards sh">
-  <article class="card"><i></i><i></i><i></i><i></i><div class="lab">Biogas · Solvency II</div><h3>biogas-rspim-engine</h3>
+ <div class="cards sh" style="display:grid">
+  <article class="card" data-l="pricing"><i></i><i></i><i></i><i></i><div class="lab">Biogas · Solvency II</div><h3>biogas-rspim-engine</h3>
    <p>OU-SDE calibration, HMM regimes, EVT tail risk and Solvency II metrics for biogas output.</p><a class="mono" href="https://github.com/000MAK/biogas-rspim-engine">GITHUB →</a></article>
-  <article class="card"><i></i><i></i><i></i><i></i><div class="lab">Motor pricing · freMTPL2</div><h3>cafepolice-actuarial-loss-engine</h3>
+  <article class="card" data-l="pricing"><i></i><i></i><i></i><i></i><div class="lab">Motor pricing · freMTPL2</div><h3>cafepolice-actuarial-loss-engine</h3>
    <p>Poisson GLM / GBM frequency, Gamma severity, EVT/GPD large losses and pure premium on open data.</p><a class="mono" href="https://github.com/000MAK/cafepolice-actuarial-loss-engine">GITHUB →</a></article>
-  <article class="card"><i></i><i></i><i></i><i></i><div class="lab">Reinsurance · EVT</div><h3>cafepolice-reinsurance-priority</h3>
+  <article class="card" data-l="pricing"><i></i><i></i><i></i><i></i><div class="lab">Reinsurance · EVT</div><h3>cafepolice-reinsurance-priority</h3>
    <p>Where to set an excess-of-loss priority: POT/GPD, Hill, Monte Carlo capital and a time hold-out on Danish fire losses.</p><a class="mono" href="https://github.com/000MAK/cafepolice-reinsurance-priority">GITHUB →</a></article>
  </div>
 </section>
@@ -201,4 +214,16 @@ function evt(){const q=+document.getElementById('q').value/100,n=X.length,u=X[Ma
  const fp=document.getElementById('fitP');if(!RM){const Lg=fp.getTotalLength();fp.style.strokeDasharray=Lg;fp.style.strokeDashoffset=Lg;fp.getBoundingClientRect();
   fp.style.transition=`stroke-dashoffset .9s ${EASE}`;fp.style.strokeDashoffset=0}}
 document.getElementById('q').oninput=evt;evt();hud();
+/* rol merceği: metin, CV, kart vurgusu */
+const CV={all:'cv/Mehmet_Ali_Kaya_CV_2026_EN_ATS.pdf',pricing:'cv/CV_Actuarial_Pricing_EN.pdf',bi:'cv/CV_Data_BI_Analytics_EN.pdf'};
+document.querySelectorAll('[data-lens]').forEach(b=>b.onclick=()=>{const L=b.dataset.lens;
+ document.querySelectorAll('[data-lens]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ document.querySelectorAll('[data-show]').forEach(p=>p.hidden=p.dataset.show!==L);document.getElementById('cvLink').href=CV[L];
+ document.querySelectorAll('.card').forEach(c=>{const m=L==='all'||c.dataset.l===L;c.toggleAttribute('data-dim',!m);c.style.setProperty('--o',m?0:1)})});
+/* saat dilimi çakışması: Intl ile bugünkü ofsetler (yaz saati dahil) */
+function off(tz){const d=new Date(),p=new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(d).reduce((a,x)=>(a[x.type]=x.value,a),{});
+ return (Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute)-Math.floor(d.getTime()/6e4)*6e4)/36e5}
+(function(){const T=off('Asia/Tashkent'),t0=9-T,t1=18-T,rows=[['Istanbul','Europe/Istanbul'],['Zurich','Europe/Zurich'],['London','Europe/London']];
+ document.getElementById('tzRows').innerHTML=rows.map(([n,z])=>{const o=off(z),a=Math.max(t0,9-o),b=Math.min(t1,18-o),h=Math.max(0,b-a);
+  const L=((a+o)-0)/24*100,W=h/24*100;return `<div class="row"><span>${n} UTC${o>=0?'+':''}${o}</span><div class="bar"><i style="left:${L}%;width:${W}%"></i></div><span>${h} h</span></div>`}).join('')})();
 </script></body></html>
